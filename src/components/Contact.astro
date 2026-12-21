@@ -1,0 +1,28 @@
+---
+import { profile } from '../data/site';
+
+const links = [
+  [`mailto:${profile.email}`, profile.email],
+  [profile.github, 'github.com/Shevanka'],
+  [profile.linkedin, 'linkedin.com/in/shevanka-kurniawan'],
+];
+---
+
+<section aria-labelledby="contact" class="bg-accent text-on-accent">
+  <div class="mx-auto flex max-w-[1200px] flex-col gap-7 px-5 py-24 sm:px-8 lg:px-0">
+    <h2 id="contact" data-reveal class="max-w-[820px] font-serif text-4xl leading-[1.1] font-medium tracking-[-0.01em] sm:text-5xl">
+      Looking for a teammate or an intern? Let’s talk.
+    </h2>
+    <ul data-reveal style="--reveal-delay: 60ms" class="flex flex-col gap-4 text-[17px] font-medium sm:flex-row sm:flex-wrap sm:gap-10">
+      {
+        links.map(([href, label]) => (
+          <li>
+            <a href={href} class="link break-all decoration-on-accent/60 focus-visible:outline-on-accent">
+              {label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

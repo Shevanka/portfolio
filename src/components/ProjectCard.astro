@@ -1,0 +1,121 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import Tag from './Tag.astro';
+import { withBase } from '../utils/url';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { data } = Astro.props.project;
+const flagship = data.tier === 'flagship';
+const phones = data.images.length > 1;
+const mediaHref = data.live ?? data.repo;
+---
+
+<article
+  data-reveal
+  class:list={[
+    'grid gap-7 rounded-2xl border border-line bg-surface p-6 sm:p-10',
+    flagship ? 'items-center lg:grid-cols-[1fr_520px] lg:gap-12' : 'content-start',
+  ]}
+>
+  <div class:list={['flex flex-col gap-[18px]', flagship ? 'lg:order-first' : 'order-last']}>
+    {data.meta && <p class="font-mono text-xs text-muted">{data.meta}</p>}
+    <div class="flex flex-col items-start gap-2.5">
+      <h3 class:list={['font-serif font-medium tracking-[-0.01em]', flagship ? 'text-3xl' : 'text-[26px]']}>
+        {data.title}
+      </h3>
+      {
+        data.award && (
+          <p class="rounded-md bg-accent-soft px-2.5 py-1 text-[13px] font-medium text-accent-text">{data.award}</p>
+        )
+      }
+    </div>
+    <p class="leading-[1.55] text-muted">{data.summary}</p>
+    <ul class="flex flex-col gap-2 text-[15px] leading-normal">
+      {
+        data.points.map((point) => (
+          <li class="flex gap-2.5">
+            <span aria-hidden="true" class="text-muted">
+              ·
+            </span>
+            <span>{point}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <ul class="flex flex-wrap gap-2" aria-label="Tech stack">
+      {data.stack.map((label) => <Tag label={label} />)}
+    </ul>
+    <p class="flex gap-5 text-[15px] font-medium">
+      {
+        data.live && (
+          <a href={data.live} class="link">
+            Live demo <span aria-hidden="true">↗</span>
+          </a>
+        )
+      }
+      <a href={data.repo} class="link">
+        Code<span class="sr-only"> for {data.title} on GitHub</span>
+      </a>
+    </p>
+  </div>
+
+  {
+    data.images.length > 0 && (
+      <div class="relative">
+        <a
+          href={mediaHref}
+          aria-label={`Open ${data.title}`}
+          data-media
+          class:list={[
+            'group block overflow-hidden rounded-[10px] border border-line transition-colors duration-250 hover:border-muted',
+            phones && 'flex justify-center gap-4 bg-page px-4 py-5',
+          ]}
+        >
+          {data.images.map((img) => (
+            <Image
+              src={img.src}
+              alt={img.alt}
+              widths={phones ? [140, 280] : [520, 1040]}
+              sizes={phones ? '(min-width: 640px) 134px, 28vw' : '(min-width: 1024px) 520px, 90vw'}
+              class:list={[
+                'transition-transform duration-250 ease-out-soft group-hover:scale-[1.02] motion-reduce:transform-none',
+                phones ? 'w-[28%] max-w-[134px] rounded-[14px]' : 'aspect-video w-full object-cover object-top',
+              ]}
+            />
+          ))}
+        </a>
+        {
+          data.demoVideo && (
+            <>
+              <video
+                data-demo-video
+                hidden
+                muted
+                playsinline
+                controls
+                preload="none"
+                width="900"
+                height="506"
+                class="aspect-video w-full rounded-[10px] border border-line"
+              >
+                <source src={withBase(`media/${data.demoVideo}.webm`)} type="video/webm" />
+                <source src={withBase(`media/${data.demoVideo}.mp4`)} type="video/mp4" />
+              </video>
+              <button
+                type="button"
+                data-demo-play
+                class="absolute bottom-3 left-3 cursor-pointer rounded-lg bg-ink px-3.5 py-2 text-sm font-medium text-page transition-opacity duration-150 hover:opacity-90 active:translate-y-px"
+              >
+                Play 8-second demo
+              </button>
+            </>
+          )
+        }
+      </div>
+    )
+  }
+</article>

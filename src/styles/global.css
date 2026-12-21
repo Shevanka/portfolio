@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@import "@fontsource/newsreader/500.css";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Same tokens as the Figma "Color" collection (Light / Dark modes). */
+:root {
+  --page: #f6f5f1;
+  --surface: #ffffff;
+  --accent-soft: #e4eee8;
+  --ink: #16181d;
+  --muted: #5b606b;
+  --on-accent: #ffffff;
+  --line: #dedbd3;
+  --accent: #1f5a44;
+  --accent-hover: #184836;
+  --accent-text: #1f5a44;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --page: #121412;
+  --surface: #1a1d1b;
+  --accent-soft: #1e3329;
+  --ink: #ecebe6;
+  --muted: #a3a8a2;
+  --on-accent: #ffffff;
+  --line: #2c302d;
+  --accent: #2f7358;
+  --accent-hover: #285f4a;
+  --accent-text: #8fd0b0;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-accent-soft: var(--accent-soft);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-on-accent: var(--on-accent);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-text: var(--accent-text);
+
+  --font-serif: "Newsreader", Georgia, serif;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --ease-out-soft: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@layer base {
+  html {
+    background: var(--page);
+    color: var(--ink);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--accent-soft);
+  }
+}
+
+@layer components {
+  .link {
+    display: inline-block;
+    padding-block: 4px;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    transition: text-underline-offset 150ms var(--ease-out-soft);
+  }
+
+  .link:hover {
+    text-underline-offset: 6px;
+  }
+}
+
+/* Motion: one-time reveals. Without JS the class is never added, so content stays visible. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 300ms var(--ease-out-soft),
+    transform 300ms var(--ease-out-soft);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.js [data-hero] {
+  animation: hero-in 400ms var(--ease-out-soft) both;
+  animation-delay: var(--hero-delay, 0ms);
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after,
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}

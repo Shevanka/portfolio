@@ -1,0 +1,52 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ProjectRow from '../components/ProjectRow.astro';
+import About from '../components/About.astro';
+import Experience from '../components/Experience.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+import { profile } from '../data/site';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const flagship = projects.filter((p) => p.data.tier === 'flagship');
+const featured = projects.filter((p) => p.data.tier === 'featured');
+const list = projects.filter((p) => p.data.tier === 'list');
+---
+
+<Layout
+  title="Shevanka Kurniawan · Informatics Engineering student, PENS"
+  description="Projects by Shevanka Kurniawan, a D4 Informatics Engineering student at PENS Surabaya: Laravel and React web apps, Android, Flutter and Python tools, each with its README and tests."
+>
+  <Nav />
+  <main id="main">
+    <Hero />
+
+    <section aria-labelledby="projects" class="mx-auto flex max-w-[1200px] flex-col gap-10 px-5 pt-12 pb-16 sm:px-8 lg:px-0">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <SectionHeading id="projects" title="Projects I can explain line by line" />
+        <a href={`${profile.github}?tab=repositories`} class="link text-[15px] font-medium">All public repositories on GitHub</a>
+      </div>
+      {flagship.map((p) => <ProjectCard project={p} />)}
+      <div class="grid items-start gap-6 lg:grid-cols-2">
+        {featured.map((p) => <ProjectCard project={p} />)}
+      </div>
+    </section>
+
+    <section aria-labelledby="more-projects" class="mx-auto flex max-w-[1200px] flex-col gap-10 px-5 pt-8 pb-8 sm:px-8 lg:px-0">
+      <SectionHeading id="more-projects" title="Coursework and side projects" />
+      <ul class="border-b border-line">
+        {list.map((p, i) => <ProjectRow project={p} index={i} />)}
+      </ul>
+    </section>
+
+    <About />
+    <Experience />
+    <Contact />
+  </main>
+  <Footer />
+</Layout>
