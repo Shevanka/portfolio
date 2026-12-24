@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
 import Hero from '../components/Hero.astro';
+import Story from '../components/Story.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import ProjectRow from '../components/ProjectRow.astro';
@@ -25,6 +26,7 @@ const list = projects.filter((p) => p.data.tier === 'list');
   <Nav />
   <main id="main">
     <Hero />
+    <Story />
 
     <section aria-labelledby="projects" class="mx-auto flex max-w-[1200px] flex-col gap-10 px-5 pt-12 pb-16 sm:px-8 lg:px-0">
       <div class="flex flex-wrap items-end justify-between gap-4">

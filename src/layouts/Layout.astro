@@ -30,6 +30,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       (() => {
         const root = document.documentElement;
         root.classList.add('js');
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('motion');
+        // If the scripts never arrive, show everything instead of leaving hidden content.
+        setTimeout(() => {
+          if (!('ready' in root.dataset)) root.classList.remove('js', 'motion');
+        }, 6000);
         let theme = null;
         try {
           theme = localStorage.getItem('theme');

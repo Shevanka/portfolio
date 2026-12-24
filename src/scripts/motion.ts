@@ -52,3 +52,11 @@ document.querySelectorAll<HTMLButtonElement>('[data-demo-play]').forEach((button
     void video.play();
   });
 });
+
+const page = document.documentElement;
+page.dataset.ready = '';
+if (page.classList.contains('motion')) {
+  import('./scroll')
+    .then((scroll) => scroll.start())
+    .catch(() => page.classList.remove('motion'));
+}

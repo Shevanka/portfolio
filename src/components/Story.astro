@@ -1,0 +1,305 @@
+---
+import { getEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+
+/* Scroll story: the laptop opens on SkillMatch, switches to the ground station, then the phone joins.
+   Hidden without motion; the project cards below hold the same content. */
+const [skillmatch, uav, gemvoice] = await Promise.all([
+  getEntry('projects', 'skillmatch-campus'),
+  getEntry('projects', 'uav-gcs-simulator'),
+  getEntry('projects', 'gemvoice'),
+]);
+if (!skillmatch || !uav || !gemvoice) throw new Error('Story.astro needs skillmatch-campus, uav-gcs-simulator and gemvoice');
+const scenes = [skillmatch, uav, gemvoice];
+---
+
+<section class="story" data-story aria-label="Project screens">
+  <div class="stage">
+    <div class="scene" aria-hidden="true">
+      <div class="device laptop" data-laptop>
+        <div class="ground"></div>
+        <div class="deck"><span class="keys"></span><span class="pad"></span></div>
+        <div class="deck-front"></div>
+        <div class="deck-side left"></div>
+        <div class="deck-side right"></div>
+        <div class="lid" data-lid>
+          <div class="lid-back"></div>
+          <div class="lid-edge"></div>
+          <div class="lid-face">
+            <div class="screen">
+              <Image src={skillmatch.data.images[0].src} alt="" widths={[640, 1280]} sizes="(min-width: 1024px) 720px, 85vw" loading="lazy" data-screen="0" />
+              <Image src={uav.data.images[0].src} alt="" widths={[640, 1280]} sizes="(min-width: 1024px) 720px, 85vw" loading="lazy" data-screen="1" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="device phone" data-phone>
+        {[0, 1, 2, 3].map((i) => <span class="phone-layer" style={`--i: ${i}`} />)}
+        <div class="phone-face">
+          <Image src={gemvoice.data.images[0].src} alt="" widths={[169, 338]} sizes="190px" loading="lazy" />
+        </div>
+      </div>
+    </div>
+
+    <div class="captions">
+      <div class="caption" data-intro>
+        <p class="font-serif text-3xl leading-[1.12] font-medium tracking-[-0.01em] sm:text-5xl">
+          Real screens from three of my repositories.
+        </p>
+      </div>
+      {
+        scenes.map(({ id, data }) => (
+          <div class="caption" data-caption>
+            <h2 class="font-serif text-3xl leading-[1.12] font-medium tracking-[-0.01em] sm:text-[40px]">{data.title}</h2>
+            <p class="mt-3 text-[15px] leading-[1.55] text-muted sm:mt-4 sm:text-[17px]">{data.summary}</p>
+            <a href={`#${id}`} class="link mt-3 text-[15px] font-medium">
+              Read the details<span class="sr-only"> of {data.title}</span>
+            </a>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .story {
+    display: none;
+    --u: min(1.16vw, 0.72svh);
+    --body: #cfcdc5;
+    --body-side: #a9a79f;
+    --body-edge: #bab8b0;
+    --key: #45474b;
+    --shadow: rgb(22 24 29 / 0.3);
+  }
+
+  :global([data-theme='dark']) .story {
+    --body: #4a4e4b;
+    --body-side: #2e312f;
+    --body-edge: #3c403d;
+    --key: #1b1d1c;
+    --shadow: rgb(0 0 0 / 0.6);
+  }
+
+  :global(.motion) .story {
+    display: block;
+    height: 460vh;
+  }
+
+  .stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: clip;
+  }
+
+  .scene {
+    position: absolute;
+    inset: 0;
+    perspective: calc(250 * var(--u));
+    perspective-origin: 50% 40%;
+  }
+
+  /* Both devices share one origin: the point on the "desk" they stand on. */
+  .device,
+  .device :where(div, .phone-layer) {
+    position: absolute;
+    transform-style: preserve-3d;
+  }
+
+  .device {
+    top: 48%;
+    left: 50%;
+  }
+
+  .ground {
+    width: calc(72 * var(--u));
+    height: calc(50 * var(--u));
+    left: calc(-36 * var(--u));
+    top: 0;
+    transform-origin: top;
+    transform: translate3d(0, calc(3 * var(--u)), calc(-4 * var(--u))) rotateX(90deg);
+    background: radial-gradient(closest-side, var(--shadow) 55%, transparent);
+  }
+
+  .deck {
+    width: calc(64 * var(--u));
+    height: calc(42 * var(--u));
+    left: calc(-32 * var(--u));
+    transform-origin: top;
+    transform: rotateX(90deg);
+    background: var(--body);
+  }
+
+  .keys,
+  .pad {
+    position: absolute;
+    border-radius: calc(0.6 * var(--u));
+  }
+
+  .keys {
+    inset: 8% 6% 46%;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 calc(3.6 * var(--u)), var(--body) 0 calc(4.05 * var(--u))),
+      repeating-linear-gradient(transparent 0 calc(3.4 * var(--u)), var(--body) 0 calc(3.85 * var(--u))),
+      var(--key);
+  }
+
+  .pad {
+    inset: 60% 33% 6%;
+    border: 1px solid var(--body-side);
+  }
+
+  .deck-front {
+    width: calc(64 * var(--u));
+    height: calc(1.6 * var(--u));
+    left: calc(-32 * var(--u));
+    transform: translateZ(calc(42 * var(--u)));
+    background: var(--body-side);
+  }
+
+  .deck-side {
+    width: calc(42 * var(--u));
+    height: calc(1.6 * var(--u));
+    left: 0;
+    transform-origin: left;
+    background: var(--body-side);
+  }
+
+  .deck-side.left {
+    transform: translateX(calc(-32 * var(--u))) rotateY(-90deg);
+  }
+
+  .deck-side.right {
+    transform: translateX(calc(32 * var(--u))) rotateY(-90deg);
+  }
+
+  /* Hinge sits above the deck so the closed lid never touches it (no flicker). */
+  .lid {
+    width: calc(64 * var(--u));
+    height: calc(41 * var(--u));
+    left: calc(-32 * var(--u));
+    bottom: calc(0.9 * var(--u));
+    transform-origin: bottom;
+  }
+
+  .lid-face,
+  .lid-back {
+    inset: 0;
+    border-radius: calc(0.8 * var(--u)) calc(0.8 * var(--u)) 0 0;
+    backface-visibility: hidden;
+  }
+
+  .lid-face {
+    padding: calc(1.5 * var(--u));
+    background: #101211;
+  }
+
+  .lid-back {
+    transform: translateZ(calc(-1.1 * var(--u))) rotateY(180deg);
+    background: linear-gradient(200deg, var(--body-edge), var(--body));
+  }
+
+  .lid-edge {
+    top: 0;
+    left: calc(0.5 * var(--u));
+    right: calc(0.5 * var(--u));
+    height: calc(1.1 * var(--u));
+    transform-origin: top;
+    transform: rotateX(-90deg);
+    background: var(--body-side);
+  }
+
+  .screen {
+    position: relative !important;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: calc(0.6 * var(--u));
+  }
+
+  .screen img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left top;
+  }
+
+  .screen [data-screen='1'] {
+    transform: translateX(100%);
+  }
+
+  .phone {
+    visibility: hidden;
+  }
+
+  .phone-layer,
+  .phone-face {
+    width: calc(17 * var(--u));
+    height: calc(34 * var(--u));
+    left: calc(-8.5 * var(--u));
+    bottom: 0;
+    border-radius: calc(2.4 * var(--u));
+  }
+
+  .phone-layer {
+    transform: translateZ(calc((var(--i) - 4) * 0.4 * var(--u)));
+    background: var(--body-side);
+  }
+
+  .phone-face {
+    padding: calc(0.7 * var(--u));
+    background: #101211;
+  }
+
+  .phone-face img {
+    width: 100%;
+    height: 100%;
+    border-radius: calc(1.8 * var(--u));
+    object-fit: cover;
+  }
+
+  .captions {
+    position: absolute;
+    inset: auto 1.25rem 0;
+    height: 40svh;
+  }
+
+  .caption {
+    position: absolute;
+    inset: 0 0 auto;
+    max-width: 34rem;
+  }
+
+  .caption[data-caption] {
+    visibility: hidden;
+  }
+
+  @media (min-width: 1024px) {
+    .story {
+      --u: min(0.68vw, 1.15svh);
+    }
+
+    .device {
+      top: 62%;
+      left: 67%;
+    }
+
+    .scene {
+      perspective-origin: 67% 40%;
+    }
+
+    .captions {
+      inset: 0 auto 0 max(2rem, calc((100vw - 1200px) / 2));
+      width: 350px;
+      height: auto;
+    }
+
+    .caption {
+      top: 50%;
+      translate: 0 -50%;
+    }
+  }
+</style>

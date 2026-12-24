@@ -43,7 +43,9 @@ Profile facts, skills, about text and experience live in `src/data/site.ts`.
 ## Themes and motion
 
 - The theme follows the visitor's system setting on the first visit; the toggle in the nav saves the choice in `localStorage`.
-- Animations are one-time reveals and hover transitions using only `transform` and `opacity`. With `prefers-reduced-motion` they are switched off, and all content is visible without JavaScript.
+- `Story.astro` is a scroll-driven scene: a CSS 3D laptop opens on SkillMatch Campus, switches to the UAV ground station, then a phone joins with GemVoice. GSAP ScrollTrigger drives it and Lenis smooths the scroll. Device angles and positions are in `poses` in `src/scripts/scroll.ts`.
+- Everything else is one-time reveals and hover transitions using only `transform` and `opacity`.
+- With `prefers-reduced-motion`, or without JavaScript, the scene is hidden and GSAP and Lenis are not loaded. The project cards hold the same content.
 
 ## Structure
 
@@ -55,7 +57,7 @@ src/
 ├── data/site.ts       profile, skills, about, experience
 ├── layouts/           HTML shell, theme bootstrap
 ├── pages/index.astro  the page
-├── scripts/           theme toggle, scroll reveal, nav state, demo video
+├── scripts/           theme toggle, scroll reveal, scroll story, nav state, demo video
 └── styles/global.css  color tokens, fonts, motion rules
 public/media/          SkillMatch demo video
 ```

@@ -130,6 +130,17 @@
   animation-duration: 200ms;
 }
 
+/* Lenis owns smooth scrolling when motion is on. */
+.motion {
+  scroll-behavior: auto;
+}
+
+/* Room for descenders inside the SplitText word masks. */
+.word-mask {
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
