@@ -13,11 +13,11 @@ const poses = {
     phone: { rx: -6, ry: -16, x: -25, y: 12 },
   },
   mobile: {
-    closed: { rx: -38, ry: 24, x: -5, y: -20 },
-    open: { rx: -12, ry: -12, x: 0, y: -2 },
-    second: { rx: -10, ry: 9, x: 0, y: -2 },
-    aside: { rx: -10, ry: 12, x: 1, y: -1 },
-    phone: { rx: -5, ry: -14, x: -20, y: 7 },
+    closed: { rx: -38, ry: 16, x: -1, y: -18 },
+    open: { rx: -12, ry: -8, x: 0, y: 0 },
+    second: { rx: -10, ry: 6, x: 0, y: 0 },
+    aside: { rx: -10, ry: 7, x: 2, y: 0 },
+    phone: { rx: -5, ry: -14, x: -20, y: 8 },
   },
 };
 

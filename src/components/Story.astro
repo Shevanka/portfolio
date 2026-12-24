@@ -3,7 +3,7 @@ import { getEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 
 /* Scroll story: the laptop opens on SkillMatch, switches to the ground station, then the phone joins.
-   Hidden without motion; the project cards below hold the same content. */
+   Without motion it is a still of the last scene; the project cards below hold the text. */
 const [skillmatch, uav, gemvoice] = await Promise.all([
   getEntry('projects', 'skillmatch-campus'),
   getEntry('projects', 'uav-gcs-simulator'),
@@ -64,8 +64,7 @@ const scenes = [skillmatch, uav, gemvoice];
 
 <style>
   .story {
-    display: none;
-    --u: min(1.16vw, 0.72svh);
+    --u: min(1.08vw, 0.72svh);
     --body: #cfcdc5;
     --body-side: #a9a79f;
     --body-edge: #bab8b0;
@@ -82,15 +81,20 @@ const scenes = [skillmatch, uav, gemvoice];
   }
 
   :global(.motion) .story {
-    display: block;
-    height: 460vh;
+    height: 380vh;
+    margin-top: -8svh;
   }
 
   .stage {
+    position: relative;
+    height: calc(74 * var(--u) + 8rem);
+    overflow: clip;
+  }
+
+  :global(.motion) .stage {
     position: sticky;
     top: 0;
     height: 100svh;
-    overflow: clip;
   }
 
   .scene {
@@ -108,8 +112,25 @@ const scenes = [skillmatch, uav, gemvoice];
   }
 
   .device {
-    top: 48%;
+    top: calc(50 * var(--u));
     left: 50%;
+  }
+
+  :global(.motion) .device {
+    top: 50%;
+  }
+
+  /* Still poses, used when nothing animates. GSAP sets its own. */
+  :global(html:not(.motion)) .laptop {
+    transform: rotateY(12deg) rotateX(-10deg);
+  }
+
+  :global(html:not(.motion)) .lid {
+    transform: rotateX(8deg);
+  }
+
+  :global(html:not(.motion)) .phone {
+    transform: translate3d(calc(-24 * var(--u)), calc(9 * var(--u)), calc(44 * var(--u))) rotateY(-15deg) rotateX(-6deg);
   }
 
   .ground {
@@ -231,7 +252,7 @@ const scenes = [skillmatch, uav, gemvoice];
     transform: translateX(100%);
   }
 
-  .phone {
+  :global(.motion) .phone {
     visibility: hidden;
   }
 
@@ -264,7 +285,11 @@ const scenes = [skillmatch, uav, gemvoice];
   .captions {
     position: absolute;
     inset: auto 1.25rem 0;
-    height: 40svh;
+    height: 7rem;
+  }
+
+  :global(.motion) .captions {
+    height: 37svh;
   }
 
   .caption {
@@ -277,21 +302,44 @@ const scenes = [skillmatch, uav, gemvoice];
     visibility: hidden;
   }
 
+  @media (max-width: 1023.98px) and (min-height: 740px) {
+    .caption h2 {
+      font-size: 2.125rem;
+    }
+
+    .caption h2 + p {
+      font-size: 1.0625rem;
+    }
+  }
+
   @media (min-width: 1024px) {
     .story {
       --u: min(0.68vw, 1.15svh);
     }
 
+    :global(.motion) .story {
+      height: 460vh;
+      margin-top: 0;
+    }
+
+    .stage {
+      height: calc(80 * var(--u));
+    }
+
     .device {
-      top: 62%;
       left: 67%;
+    }
+
+    :global(.motion) .device {
+      top: 62%;
     }
 
     .scene {
       perspective-origin: 67% 40%;
     }
 
-    .captions {
+    .captions,
+    :global(.motion) .captions {
       inset: 0 auto 0 max(2rem, calc((100vw - 1200px) / 2));
       width: 350px;
       height: auto;
