@@ -125,9 +125,11 @@
   }
 }
 
+
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 200ms;
+  animation: none; /* theme.ts reveals the new theme with a clip-path circle */
+  mix-blend-mode: normal;
 }
 
 /* Lenis owns smooth scrolling when motion is on. */
