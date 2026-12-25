@@ -69,7 +69,7 @@
   }
 
   [id] {
-    scroll-margin-top: 6rem;
+    scroll-margin-top: max(9rem, min(18svh, 170px) + 1.5rem); /* below the top line in edges.ts */
   }
 
   :focus-visible {
@@ -107,13 +107,13 @@
 
 .js [data-reveal] {
   opacity: 0;
-  transform: translateY(24px);
+  transform: translateY(40px);
 }
 
 /* Blocks that left through the top wait above, so they come back down into place. */
 .js .is-above:is([data-reveal], [data-hero]) {
   opacity: 0;
-  transform: translateY(-24px);
+  transform: translateY(-40px);
 }
 
 /* Keyboard focus always reveals its block. */

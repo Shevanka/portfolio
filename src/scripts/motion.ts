@@ -1,3 +1,5 @@
+import { bottomLine, topLine } from './edges';
+
 const reveals = document.querySelectorAll<HTMLElement>('[data-reveal], [data-hero]');
 
 if ('IntersectionObserver' in window) {
@@ -6,10 +8,10 @@ if ('IntersectionObserver' in window) {
     (entries) => {
       for (const { target, isIntersecting, boundingClientRect } of entries) {
         target.classList.toggle('is-visible', isIntersecting);
-        target.classList.toggle('is-above', !isIntersecting && boundingClientRect.top < 0);
+        target.classList.toggle('is-above', !isIntersecting && boundingClientRect.top < innerHeight / 2);
       }
     },
-    { rootMargin: '-90px 0px -10% 0px' },
+    { rootMargin: `-${topLine()}px 0px -${bottomLine()}px 0px` },
   );
   reveals.forEach((el) => io.observe(el));
 } else {

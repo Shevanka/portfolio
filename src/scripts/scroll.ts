@@ -2,6 +2,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
+import { bottomLine, topLine } from './edges';
 
 /* Device poses per layout: rx/ry are camera angles, x/y offsets in --u units. Tune these first. */
 const poses = {
@@ -33,14 +34,21 @@ function headings() {
     const { words } = SplitText.create(el, { type: 'words', mask: 'words', wordsClass: 'word' });
     // Hide the words up front, so the heading never flashes before its turn.
     gsap.set(words, { yPercent: 110, autoAlpha: 0, willChange: 'transform, opacity' });
-    // Plays on the way in and reverses on the way out, at both edges of the screen.
-    gsap.to(words, {
-      yPercent: 0,
-      autoAlpha: 1,
-      duration: 1.1,
-      ease: 'power3.out',
-      stagger: { amount: 0.25 }, // same total for short and long headings
-      scrollTrigger: { trigger: el, start: 'top 85%', end: 'bottom 90px', toggleActions: 'play reverse play reverse' },
+
+    // Scrolling up mirrors scrolling down: words always travel with the page, first word first going down, last word first going up.
+    const show = (from: 'start' | 'end') =>
+      gsap.to(words, { yPercent: 0, autoAlpha: 1, duration: 1.1, ease: 'power3.out', stagger: { amount: 0.25, from }, overwrite: true });
+    const hide = (yPercent: number, from: 'start' | 'end') =>
+      gsap.to(words, { yPercent, autoAlpha: 0, duration: 0.6, ease: 'power2.inOut', stagger: { amount: 0.15, from }, overwrite: true });
+
+    ScrollTrigger.create({
+      trigger: el,
+      start: () => `top bottom-=${bottomLine()}`,
+      end: () => `bottom top+=${topLine()}`,
+      onEnter: () => show('start'),
+      onLeave: () => hide(-110, 'start'),
+      onEnterBack: () => show('end'),
+      onLeaveBack: () => hide(110, 'end'),
     });
   });
 }
