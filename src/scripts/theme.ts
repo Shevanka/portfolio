@@ -27,6 +27,7 @@ button?.addEventListener('click', () => {
   }
 
   // The new theme spreads from the icon as a circle that reaches the farthest corner.
+  // The easing below is exactly t², so the radius grows with the square of time.
   const box = button.getBoundingClientRect();
   const x = box.left + box.width / 2;
   const y = box.top + box.height / 2;
@@ -36,7 +37,7 @@ button?.addEventListener('click', () => {
     .ready.then(() =>
       root.animate(
         { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-        { duration: 500, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', pseudoElement: '::view-transition-new(root)' },
+        { duration: 500, easing: 'cubic-bezier(0.3333, 0, 0.6667, 0.3333)', pseudoElement: '::view-transition-new(root)' },
       ),
     )
     .catch(() => {}); // skipped (fast double click): the theme is already applied
