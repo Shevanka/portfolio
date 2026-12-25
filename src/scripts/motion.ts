@@ -1,20 +1,10 @@
-const reveals = document.querySelectorAll<HTMLElement>('[data-reveal]');
+import { onEdge } from './edges';
 
-if ('IntersectionObserver' in window) {
-  const io = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.add('is-visible');
-        io.unobserve(entry.target);
-      }
-    },
-    { threshold: 0.15 },
-  );
-  reveals.forEach((el) => io.observe(el));
-} else {
-  reveals.forEach((el) => el.classList.add('is-visible'));
-}
+// Blocks show as they enter and hide as they leave, in both scroll directions.
+onEdge(document.querySelectorAll('[data-reveal], [data-hero]'), (el, now) => {
+  el.classList.toggle('is-visible', now === 'in');
+  el.classList.toggle('is-above', now === 'above');
+});
 
 const nav = document.querySelector<HTMLElement>('[data-nav]');
 const onScroll = () => nav?.toggleAttribute('data-scrolled', window.scrollY > 8);
@@ -52,3 +42,11 @@ document.querySelectorAll<HTMLButtonElement>('[data-demo-play]').forEach((button
     void video.play();
   });
 });
+
+const page = document.documentElement;
+page.dataset.ready = '';
+if (page.classList.contains('motion')) {
+  import('./scroll')
+    .then((scroll) => scroll.start())
+    .catch(() => page.classList.remove('motion'));
+}

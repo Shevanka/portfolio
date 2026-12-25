@@ -8,13 +8,14 @@ interface Props {
   project: CollectionEntry<'projects'>;
 }
 
-const { data } = Astro.props.project;
+const { id, data } = Astro.props.project;
 const flagship = data.tier === 'flagship';
 const phones = data.images.length > 1;
 const mediaHref = data.live ?? data.repo;
 ---
 
 <article
+  id={id}
   data-reveal
   class:list={[
     'grid gap-7 rounded-2xl border border-line bg-surface p-6 sm:p-10',

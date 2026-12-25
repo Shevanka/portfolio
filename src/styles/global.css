@@ -69,7 +69,7 @@
   }
 
   [id] {
-    scroll-margin-top: 6rem;
+    scroll-margin-top: max(9rem, min(18svh, 170px) + 1.5rem); /* below the top line in edges.ts */
   }
 
   :focus-visible {
@@ -98,36 +98,59 @@
   }
 }
 
-/* Motion: one-time reveals. Without JS the class is never added, so content stays visible. */
+/* Motion: blocks fade in and out with the scroll. Without JS the class is never added, so content stays visible. */
+.js :is([data-reveal], [data-hero]) {
+  transition:
+    opacity 600ms var(--ease-out-soft),
+    transform 600ms var(--ease-out-soft);
+}
+
 .js [data-reveal] {
   opacity: 0;
-  transform: translateY(12px);
-  transition:
-    opacity 300ms var(--ease-out-soft),
-    transform 300ms var(--ease-out-soft);
-  transition-delay: var(--reveal-delay, 0ms);
+  transform: translateY(40px);
 }
 
-.js [data-reveal].is-visible {
+/* Blocks that left through the top wait above, so they come back down into place. */
+.js .is-above:is([data-reveal], [data-hero]) {
+  opacity: 0;
+  transform: translateY(-40px);
+}
+
+/* Keyboard focus always reveals its block. */
+.js :is([data-reveal], [data-hero]):is(.is-visible, :focus-visible, :focus-within) {
   opacity: 1;
   transform: none;
+  transition-delay: var(--reveal-delay, var(--hero-delay, 0ms));
 }
 
+/* The hero never waits for a script: it plays once from CSS, then follows the scroll. */
 .js [data-hero] {
-  animation: hero-in 400ms var(--ease-out-soft) both;
+  animation: hero-in 600ms var(--ease-out-soft) backwards;
   animation-delay: var(--hero-delay, 0ms);
 }
 
 @keyframes hero-in {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(24px);
   }
 }
 
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 200ms;
+  animation: none; /* theme.ts reveals the new theme with a clip-path circle */
+  mix-blend-mode: normal;
+}
+
+/* Lenis owns smooth scrolling when motion is on. */
+.motion {
+  scroll-behavior: auto;
+}
+
+/* Room for descenders inside the SplitText word masks. */
+.word-mask {
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -146,8 +169,8 @@
     transition-delay: 0ms !important;
   }
 
-  .js [data-reveal] {
-    opacity: 1;
-    transform: none;
+  .js :is([data-reveal], [data-hero]) {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
