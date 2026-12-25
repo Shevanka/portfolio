@@ -2,7 +2,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
-import { bottomLine, topLine } from './edges';
+import { onEdge } from './edges';
 
 /* Device poses per layout: rx/ry are camera angles, x/y offsets in --u units. Tune these first. */
 const poses = {
@@ -30,26 +30,31 @@ function smoothScroll() {
 }
 
 function headings() {
+  const splits = new Map<Element, Element[]>();
   document.querySelectorAll<HTMLElement>('[data-words]').forEach((el) => {
     const { words } = SplitText.create(el, { type: 'words', mask: 'words', wordsClass: 'word' });
     // Hide the words up front, so the heading never flashes before its turn.
     gsap.set(words, { yPercent: 110, autoAlpha: 0, willChange: 'transform, opacity' });
+    splits.set(el, words);
+  });
 
-    // Scrolling up mirrors scrolling down: words always travel with the page, first word first going down, last word first going up.
-    const show = (from: 'start' | 'end') =>
+  // Scrolling up mirrors scrolling down: words always travel with the page, first word first going down, last word first going up.
+  onEdge(splits.keys(), (el, now, before) => {
+    const words = splits.get(el)!;
+    if (now === 'in') {
+      const from = before === 'above' ? 'end' : 'start';
       gsap.to(words, { yPercent: 0, autoAlpha: 1, duration: 1.1, ease: 'power3.out', stagger: { amount: 0.25, from }, overwrite: true });
-    const hide = (yPercent: number, from: 'start' | 'end') =>
-      gsap.to(words, { yPercent, autoAlpha: 0, duration: 0.6, ease: 'power2.inOut', stagger: { amount: 0.15, from }, overwrite: true });
-
-    ScrollTrigger.create({
-      trigger: el,
-      start: () => `top bottom-=${bottomLine()}`,
-      end: () => `bottom top+=${topLine()}`,
-      onEnter: () => show('start'),
-      onLeave: () => hide(-110, 'start'),
-      onEnterBack: () => show('end'),
-      onLeaveBack: () => hide(110, 'end'),
-    });
+    } else {
+      const up = now === 'above';
+      gsap.to(words, {
+        yPercent: up ? -110 : 110,
+        autoAlpha: 0,
+        duration: 0.6,
+        ease: 'power2.inOut',
+        stagger: { amount: 0.15, from: up ? 'start' : 'end' },
+        overwrite: true,
+      });
+    }
   });
 }
 
@@ -112,7 +117,9 @@ export async function start() {
   ScrollTrigger.config({ ignoreMobileResize: true });
 
   smoothScroll();
-  gsap.matchMedia().add({ desktop: '(min-width: 1024px)', mobile: '(max-width: 1023.98px)' }, (context) => {
+  // Same query as the side-by-side layout in Story.astro: desktops, and phones held sideways.
+  const desktop = '(min-width: 1024px), (min-width: 640px) and (max-height: 500px) and (orientation: landscape)';
+  gsap.matchMedia().add({ desktop, mobile: `not all and ${desktop.replace(', ', ', not all and ')}` }, (context) => {
     story(context.conditions?.desktop ? poses.desktop : poses.mobile);
   });
 

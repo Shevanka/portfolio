@@ -1,22 +1,10 @@
-import { bottomLine, topLine } from './edges';
+import { onEdge } from './edges';
 
-const reveals = document.querySelectorAll<HTMLElement>('[data-reveal], [data-hero]');
-
-if ('IntersectionObserver' in window) {
-  // Shows blocks as they enter and hides them as they leave, in both scroll directions.
-  const io = new IntersectionObserver(
-    (entries) => {
-      for (const { target, isIntersecting, boundingClientRect } of entries) {
-        target.classList.toggle('is-visible', isIntersecting);
-        target.classList.toggle('is-above', !isIntersecting && boundingClientRect.top < innerHeight / 2);
-      }
-    },
-    { rootMargin: `-${topLine()}px 0px -${bottomLine()}px 0px` },
-  );
-  reveals.forEach((el) => io.observe(el));
-} else {
-  reveals.forEach((el) => el.classList.add('is-visible'));
-}
+// Blocks show as they enter and hide as they leave, in both scroll directions.
+onEdge(document.querySelectorAll('[data-reveal], [data-hero]'), (el, now) => {
+  el.classList.toggle('is-visible', now === 'in');
+  el.classList.toggle('is-above', now === 'above');
+});
 
 const nav = document.querySelector<HTMLElement>('[data-nav]');
 const onScroll = () => nav?.toggleAttribute('data-scrolled', window.scrollY > 8);
