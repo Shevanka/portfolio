@@ -2,7 +2,7 @@
 title: Budget Tracker
 order: 11
 tier: list
-summary: Personal finance app with monthly budgets, reports and receipt text recognition.
+summary: "Monthly budgets, with text recognition for receipts."
 stack: [Flutter, Riverpod, Drift]
 repo: https://github.com/Shevanka/budget-tracker
 ---

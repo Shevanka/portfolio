@@ -43,17 +43,14 @@ const scenes = [skillmatch, uav, gemvoice];
 
     <div class="captions">
       <div class="caption" data-intro>
-        <p class="font-serif text-3xl leading-[1.12] font-medium tracking-[-0.01em] sm:text-5xl">
-          Real screens from three of my repositories.
-        </p>
+        <p class="headline text-4xl sm:text-6xl">Three projects, on their real screens.</p>
       </div>
       {
         scenes.map(({ id, data }) => (
           <div class="caption" data-caption>
-            <h2 class="font-serif text-3xl leading-[1.12] font-medium tracking-[-0.01em] sm:text-[40px]">{data.title}</h2>
-            <p class="mt-3 text-[15px] leading-[1.55] text-muted sm:mt-4 sm:text-[17px]">{data.summary}</p>
-            <a href={`#${id}`} class="link mt-3 text-[15px] font-medium">
-              Read the details<span class="sr-only"> of {data.title}</span>
+            <h2 class="headline text-4xl sm:text-5xl">{data.title}</h2>
+            <a href={`#${id}`} class="link mt-3 font-semibold">
+              See this project<span class="sr-only">: {data.title}</span>
             </a>
           </div>
         ))
@@ -65,24 +62,23 @@ const scenes = [skillmatch, uav, gemvoice];
 <style>
   .story {
     --u: min(1.08vw, 0.72svh);
-    --body: #cfcdc5;
-    --body-side: #a9a79f;
-    --body-edge: #bab8b0;
-    --key: #45474b;
-    --shadow: rgb(22 24 29 / 0.3);
+    --body: #c8cede;
+    --body-side: #9aa3b8;
+    --body-edge: #b1b9cb;
+    --key: #3b4358;
+    --shadow: rgb(17 27 51 / 0.3);
   }
 
   :global([data-theme='dark']) .story {
-    --body: #4a4e4b;
-    --body-side: #2e312f;
-    --body-edge: #3c403d;
-    --key: #1b1d1c;
+    --body: #46536f;
+    --body-side: #2a344c;
+    --body-edge: #38445e;
+    --key: #141c2e;
     --shadow: rgb(0 0 0 / 0.6);
   }
 
   :global(.motion) .story {
     height: 380vh;
-    margin-top: -8svh;
   }
 
   .stage {
@@ -213,7 +209,7 @@ const scenes = [skillmatch, uav, gemvoice];
 
   .lid-face {
     padding: calc(1.5 * var(--u));
-    background: #101211;
+    background: #0b101c;
   }
 
   .lid-back {
@@ -272,7 +268,7 @@ const scenes = [skillmatch, uav, gemvoice];
 
   .phone-face {
     padding: calc(0.7 * var(--u));
-    background: #101211;
+    background: #0b101c;
   }
 
   .phone-face img {
@@ -302,16 +298,6 @@ const scenes = [skillmatch, uav, gemvoice];
     visibility: hidden;
   }
 
-  @media (max-width: 1023.98px) and (min-height: 740px) {
-    .caption h2 {
-      font-size: 2.125rem;
-    }
-
-    .caption h2 + p {
-      font-size: 1.0625rem;
-    }
-  }
-
   @media (min-width: 1024px) {
     .story {
       --u: min(0.68vw, 1.15svh);
@@ -319,7 +305,6 @@ const scenes = [skillmatch, uav, gemvoice];
 
     :global(.motion) .story {
       height: 460vh;
-      margin-top: 0;
     }
 
     .stage {

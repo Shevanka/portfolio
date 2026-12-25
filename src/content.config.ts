@@ -8,15 +8,14 @@ const projects = defineCollection({
     z.object({
       title: z.string(),
       order: z.number(),
-      // flagship: large card · featured: paired card · list: row in "Coursework and side projects"
-      tier: z.enum(['flagship', 'featured', 'list']),
+      // featured: large block with screenshots, needs a layout · list: row under the featured projects
+      tier: z.enum(['featured', 'list']),
+      layout: z.enum(['wide', 'phones', 'side']).default('wide'),
       summary: z.string(),
       stack: z.array(z.string()),
       repo: z.url(),
       live: z.url().optional(),
-      meta: z.string().optional(),
       award: z.string().optional(),
-      points: z.array(z.string()).default([]),
       images: z
         .array(z.object({ src: image(), alt: z.string() }))
         .default([]),

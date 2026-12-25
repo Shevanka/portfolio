@@ -23,8 +23,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#121412" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffc91f" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#16223d" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href={withBase('favicon.svg')} type="image/svg+xml" />
     <script is:inline>
       (() => {
@@ -49,7 +49,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <body class="bg-page text-ink">
     <a
       href="#main"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-surface focus:px-4 focus:py-2"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-page focus:px-4 focus:py-2"
     >
       Skip to content
     </a>

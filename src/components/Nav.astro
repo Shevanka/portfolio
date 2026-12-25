@@ -9,29 +9,27 @@ const moon = icons.icons['moon-linear'].body;
 const links = [
   ['projects', 'Projects'],
   ['about', 'About'],
-  ['experience', 'Experience'],
   ['contact', 'Contact'],
 ];
 ---
 
 <header
-  data-nav
-  class="sticky top-0 z-40 border-b border-transparent transition-[background-color,border-color] duration-150 data-[scrolled]:border-line data-[scrolled]:bg-page"
+  class="sticky top-0 z-40 bg-hero text-on-hero"
 >
   <nav
     aria-label="Main"
-    class="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-x-4 sm:gap-x-8 gap-y-2 px-5 py-4 sm:px-8 lg:px-0"
+    class="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-x-4 sm:gap-x-8 gap-y-2 px-5 py-4 sm:px-8 xl:px-0"
   >
-    <a href="#top" class="font-serif text-xl font-medium">{profile.name}</a>
+    <a href="#top" class="headline py-2.5 text-2xl">{profile.name}</a>
     <div class="order-last flex w-full items-center md:order-none md:ml-auto md:w-auto">
-      <ul class="flex w-full justify-between gap-x-3 text-[15px] text-muted md:w-auto md:justify-start md:gap-8">
+      <ul class="flex w-full gap-x-7 font-semibold md:w-auto md:justify-start md:gap-8">
         {
           links.map(([id, label]) => (
             <li>
               <a
                 href={`#${id}`}
                 data-spy={id}
-                class="inline-block py-2 underline-offset-4 transition-colors duration-150 hover:text-ink aria-[current=true]:font-medium aria-[current=true]:text-ink aria-[current=true]:underline"
+                class="inline-block py-2 underline-offset-4 decoration-2 hover:underline aria-[current=true]:underline"
               >
                 {label}
               </a>
@@ -45,7 +43,7 @@ const links = [
       data-theme-toggle
       aria-label="Dark mode"
       aria-pressed="false"
-      class="grid size-11 shrink-0 cursor-pointer place-items-center -mr-[11px] transition-colors duration-150 hover:text-accent-text active:translate-y-px"
+      class="grid size-11 shrink-0 cursor-pointer place-items-center -mr-[11px] transition-opacity duration-150 hover:opacity-60 active:translate-y-px"
     >
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" class="dark:hidden" set:html={sun} />
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" class="hidden dark:block" set:html={moon} />

@@ -4,57 +4,23 @@ import photo from '../assets/profile.png';
 import { profile } from '../data/site';
 ---
 
-<section
-  id="top"
-  class="mx-auto grid max-w-[1200px] items-center gap-12 px-5 pt-10 pb-20 sm:px-8 md:grid-cols-[1fr_320px] lg:grid-cols-[1fr_360px] lg:gap-[72px] lg:px-0 lg:pt-16 lg:pb-24"
->
-  <div class="flex flex-col gap-7">
-    <h1
-      data-hero
-      class="max-w-[760px] font-serif text-[42px] leading-[1.08] font-medium tracking-[-0.01em] sm:text-6xl"
-    >
-      I build software that real people use, and I test it before I ship it.
+<section id="top" class="grid bg-hero text-on-hero md:min-h-[min(calc(100svh-84px),860px)] md:grid-cols-[55fr_45fr]">
+  <div class="flex flex-col justify-center gap-8 px-5 py-12 sm:px-8 md:py-16 lg:pl-[max(2rem,calc((100vw-1200px)/2))]">
+    <h1 data-hero class="headline text-[15.5vw] text-hero-title md:text-[min(7.8vw,116px)]">
+      I build web and Android apps.
     </h1>
-    <p data-hero style="--hero-delay: 60ms" class="max-w-[700px] text-lg leading-[1.55] text-muted sm:text-[19px]">
-      I'm Shevanka, a D4 Informatics Engineering student at PENS. I work mostly on backends and full-stack web apps
-      with Laravel and React, and I also build Android, Flutter and Python desktop tools. My favourite projects have a
-      real user, a written README and a test suite.
+    <p data-hero style="--hero-delay: 60ms" class="max-w-[30rem] text-lg leading-normal sm:text-xl">
+      I’m {profile.name}, an Informatics Engineering student at PENS Surabaya, open to internships and competition teams.
     </p>
-    <div data-hero style="--hero-delay: 120ms" class="flex flex-wrap gap-3">
-      <a
-        href="#projects"
-        class="rounded-lg bg-accent px-5.5 py-3.5 text-[15px] font-medium text-on-accent transition-colors duration-150 hover:bg-accent-hover active:translate-y-px"
-      >
-        See my projects
-      </a>
-      <a
-        href={profile.github}
-        class="rounded-lg border border-ink px-5.5 py-3.5 text-[15px] font-medium transition-colors duration-150 hover:bg-surface active:translate-y-px"
-      >
-        GitHub
-      </a>
-    </div>
+    <a data-hero style="--hero-delay: 120ms" href={`mailto:${profile.email}`} class="button self-start">Email me</a>
   </div>
-
-  <figure class="overflow-hidden rounded-2xl border border-line bg-surface">
-    <Image
-      src={photo}
-      alt={`Portrait of ${profile.fullName}`}
-      widths={[360, 720]}
-      sizes="(min-width: 1024px) 360px, (min-width: 768px) 320px, 100vw"
-      loading="eager"
-      fetchpriority="high"
-      class="aspect-square w-full object-cover"
-    />
-    <dl class="flex flex-col gap-3 p-5">
-      {
-        profile.facts.map(([label, value]) => (
-          <div class="flex items-baseline justify-between gap-4">
-            <dt class="font-mono text-xs text-muted">{label}</dt>
-            <dd class="text-right text-sm font-medium">{value}</dd>
-          </div>
-        ))
-      }
-    </dl>
-  </figure>
+  <Image
+    src={photo}
+    alt={`Portrait of ${profile.fullName}`}
+    widths={[400, 644]}
+    sizes="(min-width: 768px) 45vw, 100vw"
+    loading="eager"
+    fetchpriority="high"
+    class="aspect-square w-full object-cover object-[50%_35%] md:aspect-auto md:h-0 md:min-h-full"
+  />
 </section>

@@ -3,22 +3,14 @@ import type { CollectionEntry } from 'astro:content';
 
 interface Props {
   project: CollectionEntry<'projects'>;
-  index: number;
 }
 
-const { project, index } = Astro.props;
-const { data } = project;
+const { data } = Astro.props.project;
 ---
 
-<li data-reveal style={`--reveal-delay: ${index * 40}ms`} class="border-t border-line">
-  <a
-    href={data.repo}
-    class="group grid gap-x-8 gap-y-1.5 px-0 py-5 transition-colors duration-150 hover:bg-surface sm:px-3 md:grid-cols-[260px_1fr_auto] md:items-baseline lg:grid-cols-[300px_1fr_280px]"
-  >
-    <span class="font-serif text-[22px] font-medium tracking-[-0.01em] underline-offset-4 group-hover:underline">
-      {data.title}
-    </span>
-    <span class="text-[15px] leading-normal text-muted">{data.summary}</span>
-    <span class="font-mono text-[13px] text-muted md:text-right">{data.stack.join(' · ')}</span>
+<li class="border-t border-line">
+  <a href={data.repo} class="group grid gap-x-8 gap-y-1 py-5 md:grid-cols-[2fr_3fr] md:items-baseline">
+    <span class="headline text-2xl decoration-2 underline-offset-4 group-hover:underline sm:text-3xl">{data.title}</span>
+    <span class="leading-normal text-muted">{data.summary}</span>
   </a>
 </li>

@@ -1,57 +1,52 @@
 @import "tailwindcss";
 
-@import "@fontsource/newsreader/500.css";
-@import "@fontsource/ibm-plex-sans/400.css";
-@import "@fontsource/ibm-plex-sans/500.css";
-@import "@fontsource/ibm-plex-sans/600.css";
-@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource-variable/archivo/wdth.css";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* Same tokens as the Figma "Color" collection (Light / Dark modes). */
+/* Yellow is the brand colour, navy comes from the suit in the portrait. */
 :root {
-  --page: #f6f5f1;
-  --surface: #ffffff;
-  --accent-soft: #e4eee8;
-  --ink: #16181d;
-  --muted: #5b606b;
-  --on-accent: #ffffff;
-  --line: #dedbd3;
-  --accent: #1f5a44;
-  --accent-hover: #184836;
-  --accent-text: #1f5a44;
+  --page: #ffffff;
+  --ink: #111b33;
+  --muted: #4a556e;
+  --line: #d3d9e6;
+  --hero: #ffc91f;
+  --on-hero: #111b33;
+  --hero-title: #111b33;
+  --band: #111b33;
+  --button: #111b33;
+  --on-button: #ffffff;
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --page: #121412;
-  --surface: #1a1d1b;
-  --accent-soft: #1e3329;
-  --ink: #ecebe6;
-  --muted: #a3a8a2;
-  --on-accent: #ffffff;
-  --line: #2c302d;
-  --accent: #2f7358;
-  --accent-hover: #285f4a;
-  --accent-text: #8fd0b0;
+  --page: #0b1224;
+  --ink: #f2f5fb;
+  --muted: #a9b4cb;
+  --line: #2b3754;
+  --hero: #16223d;
+  --on-hero: #f2f5fb;
+  --hero-title: #ffc91f;
+  --band: #16223d;
+  --button: #ffc91f;
+  --on-button: #111b33;
   color-scheme: dark;
 }
 
 @theme inline {
   --color-page: var(--page);
-  --color-surface: var(--surface);
-  --color-accent-soft: var(--accent-soft);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
-  --color-on-accent: var(--on-accent);
   --color-line: var(--line);
-  --color-accent: var(--accent);
-  --color-accent-hover: var(--accent-hover);
-  --color-accent-text: var(--accent-text);
+  --color-hero: var(--hero);
+  --color-on-hero: var(--on-hero);
+  --color-hero-title: var(--hero-title);
+  --color-band: var(--band);
+  --color-on-band: #f2f5fb;
+  --color-highlight: #ffc91f;
+  --color-on-highlight: #111b33;
 
-  --font-serif: "Newsreader", Georgia, serif;
-  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
 
   --ease-out-soft: cubic-bezier(0.2, 0, 0, 1);
 }
@@ -69,26 +64,62 @@
   }
 
   [id] {
-    scroll-margin-top: 6rem;
+    scroll-margin-top: 9.5rem; /* the phone nav has two rows */
+
+    @media (width >= 48rem) {
+      scroll-margin-top: 6rem;
+    }
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent-text);
+    outline: 3px solid currentColor;
     outline-offset: 3px;
-    border-radius: 4px;
   }
 
   ::selection {
-    background: var(--accent-soft);
+    background: #ffc91f;
+    color: #111b33;
   }
 }
 
 @layer components {
+  /* Archivo set narrow and heavy, like a painted sign: long words stay big on a phone. */
+  .headline {
+    font-stretch: 82%;
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .button {
+    padding: 1rem 1.75rem;
+    border-radius: 0.5rem;
+    background: var(--button);
+    color: var(--on-button);
+    font-size: 1.125rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 150ms var(--ease-out-soft);
+  }
+
+  .button:hover {
+    opacity: 0.88;
+  }
+
+  .button:active {
+    translate: 0 1px;
+  }
+
+  .button:focus-visible {
+    outline-color: var(--ink);
+  }
+
   .link {
     display: inline-block;
-    padding-block: 4px;
+    padding-block: 10px;
     text-decoration: underline;
-    text-decoration-thickness: 1px;
+    text-decoration-thickness: 2px;
     text-underline-offset: 4px;
     transition: text-underline-offset 150ms var(--ease-out-soft);
   }

@@ -16,11 +16,6 @@ if ('IntersectionObserver' in window) {
   reveals.forEach((el) => el.classList.add('is-visible'));
 }
 
-const nav = document.querySelector<HTMLElement>('[data-nav]');
-const onScroll = () => nav?.toggleAttribute('data-scrolled', window.scrollY > 8);
-onScroll();
-window.addEventListener('scroll', onScroll, { passive: true });
-
 const spyLinks = new Map<string, HTMLAnchorElement>();
 document.querySelectorAll<HTMLAnchorElement>('[data-spy]').forEach((a) => spyLinks.set(a.dataset.spy!, a));
 
@@ -38,6 +33,8 @@ spyLinks.forEach((_, id) => {
   const section = document.querySelector(`section[aria-labelledby="${id}"]`);
   if (section) spy.observe(section);
 });
+const hero = document.querySelector('#top');
+if (hero) spy.observe(hero); // back at the top: no link is current
 
 document.querySelectorAll<HTMLButtonElement>('[data-demo-play]').forEach((button) => {
   button.addEventListener('click', () => {

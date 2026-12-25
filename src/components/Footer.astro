@@ -1,12 +1,9 @@
 ---
 import { profile } from '../data/site';
-const year = new Date().getFullYear();
 ---
 
-<footer class="mx-auto flex max-w-[1200px] flex-col gap-2 px-5 py-7 text-[13px] text-muted sm:flex-row sm:justify-between sm:px-8 lg:px-0">
-  <p>© {year} {profile.name}</p>
-  <p class="font-mono text-xs">
-    Built with Astro and Tailwind CSS ·
-    <a href="https://github.com/Shevanka/portfolio" class="link">source on GitHub</a>
+<footer class="bg-hero text-on-hero">
+  <p class="mx-auto max-w-[1200px] px-5 py-6 text-sm sm:px-8 xl:px-0">
+    Designed and built by {profile.name}. <a href="https://github.com/Shevanka/portfolio" class="link">Source code</a>
   </p>
 </footer>

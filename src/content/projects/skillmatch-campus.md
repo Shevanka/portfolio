@@ -1,14 +1,10 @@
 ---
 title: SkillMatch Campus
 order: 1
-tier: flagship
-meta: Team project · Team Leader & Backend · 2026
+tier: featured
+layout: wide
 award: Semifinalist, STACK 2026 (GDGoC ITB)
-summary: A web app where students find teammates for competitions, projects and study groups. Every applicant gets a 0–100 match score with readable reasons, so team leads can see why someone fits.
-points:
-  - "Designed the rule-based scoring service: six weighted parts (skills, level, schedule, goals and more)."
-  - Accepting applicants runs in a database transaction with row locks, so a role never goes over quota.
-  - 93 PHPUnit tests; deployed with Docker Compose at skillcampus.tech.
+summary: Students find teammates here, and every applicant gets a match score with its reasons. I led the team and wrote the backend, now covered by 96 tests.
 stack: [Laravel 13, React 19, TypeScript, PostgreSQL, Docker]
 repo: https://github.com/Shevanka/SkillMatch-Campus
 live: https://skillcampus.tech

@@ -8,7 +8,7 @@ Live: [shevanka.github.io/portfolio](https://shevanka.github.io/portfolio/)
 
 - [Astro](https://astro.build) with TypeScript, static output
 - Tailwind CSS v4, colors as CSS variables for light and dark themes
-- Self-hosted fonts via Fontsource: Newsreader (headings), IBM Plex Sans (text), IBM Plex Mono (tech labels)
+- One self-hosted typeface via Fontsource: Archivo, set narrow and heavy for headlines
 - Theme icons: `sun-linear` and `moon-linear` from [Solar](https://www.figma.com/community/file/1166831539721848736) by 480 Design (CC BY 4.0), via `@iconify-json/solar`
 - Images optimized to WebP at build time by `astro:assets`
 - Deployed to GitHub Pages by GitHub Actions
@@ -30,16 +30,16 @@ Every project is one Markdown file in `src/content/projects/`. The frontmatter i
 ---
 title: HelpDesk
 order: 10          # position on the page
-tier: list         # flagship | featured | list
-summary: Campus IT ticketing with three roles ...
+tier: list         # featured | list
+summary: Campus IT tickets with three user roles.
 stack: [Laravel 12, MySQL, Tailwind CSS]
 repo: https://github.com/Shevanka/help-desk
 ---
 ```
 
-`flagship` and `featured` projects can also have `meta`, `award`, `points`, `live`, `images` (put the files in `src/assets/projects/`) and `demoVideo` (a file name in `public/media/`).
+`featured` projects also take a `layout` (`wide`, `phones` or `side`, matching their screenshots) and can have `award`, `live`, `images` (put the files in `src/assets/projects/`) and `demoVideo` (a file name in `public/media/`).
 
-Profile facts, skills, about text and experience live in `src/data/site.ts`.
+Contact links, skills, about text and experience live in `src/data/site.ts`.
 
 ## Themes and motion
 
