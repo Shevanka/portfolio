@@ -1,15 +1,15 @@
-const reveals = document.querySelectorAll<HTMLElement>('[data-reveal]');
+const reveals = document.querySelectorAll<HTMLElement>('[data-reveal], [data-hero]');
 
 if ('IntersectionObserver' in window) {
+  // Shows blocks as they enter and hides them as they leave, in both scroll directions.
   const io = new IntersectionObserver(
     (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.add('is-visible');
-        io.unobserve(entry.target);
+      for (const { target, isIntersecting, boundingClientRect } of entries) {
+        target.classList.toggle('is-visible', isIntersecting);
+        target.classList.toggle('is-above', !isIntersecting && boundingClientRect.top < 0);
       }
     },
-    { threshold: 0.15 },
+    { rootMargin: '-90px 0px -10% 0px' },
   );
   reveals.forEach((el) => io.observe(el));
 } else {

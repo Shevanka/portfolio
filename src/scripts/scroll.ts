@@ -31,12 +31,16 @@ function smoothScroll() {
 function headings() {
   document.querySelectorAll<HTMLElement>('[data-words]').forEach((el) => {
     const { words } = SplitText.create(el, { type: 'words', mask: 'words', wordsClass: 'word' });
-    gsap.from(words, {
-      yPercent: 115,
-      duration: 0.9,
+    // Hide the words up front, so the heading never flashes before its turn.
+    gsap.set(words, { yPercent: 110, autoAlpha: 0, willChange: 'transform, opacity' });
+    // Plays on the way in and reverses on the way out, at both edges of the screen.
+    gsap.to(words, {
+      yPercent: 0,
+      autoAlpha: 1,
+      duration: 1.1,
       ease: 'power3.out',
-      stagger: 0.07,
-      scrollTrigger: { trigger: el, start: 'top 82%', once: true },
+      stagger: { amount: 0.25 }, // same total for short and long headings
+      scrollTrigger: { trigger: el, start: 'top 85%', end: 'bottom 90px', toggleActions: 'play reverse play reverse' },
     });
   });
 }
