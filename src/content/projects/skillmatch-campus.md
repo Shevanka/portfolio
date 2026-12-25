@@ -8,7 +8,7 @@ summary: A web app where students find teammates for competitions, projects and 
 points:
   - "Designed the rule-based scoring service: six weighted parts (skills, level, schedule, goals and more)."
   - Accepting applicants runs in a database transaction with row locks, so a role never goes over quota.
-  - 93 PHPUnit tests; deployed with Docker Compose at skillcampus.tech.
+  - 96 PHPUnit tests; deployed with Docker Compose at skillcampus.tech.
 stack: [Laravel 13, React 19, TypeScript, PostgreSQL, Docker]
 repo: https://github.com/Shevanka/SkillMatch-Campus
 live: https://skillcampus.tech
