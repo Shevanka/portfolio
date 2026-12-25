@@ -2,7 +2,7 @@
 
 Personal portfolio of Shevanka Bagus Dwiyudi Kurniawan, D4 Informatics Engineering student at Politeknik Elektronika Negeri Surabaya (PENS).
 
-Live: [shevanka.github.io/portfolio](https://shevanka.github.io/portfolio/)
+Live: [shevanka.my.id](https://shevanka.my.id/)
 
 ## Stack
 
@@ -17,7 +17,7 @@ Live: [shevanka.github.io/portfolio](https://shevanka.github.io/portfolio/)
 
 ```bash
 npm install
-npm run dev       # http://localhost:4321/portfolio
+npm run dev       # http://localhost:4321
 npm run build     # type check + build into dist/
 npm run preview   # serve the built site
 ```
